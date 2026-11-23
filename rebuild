@@ -3,7 +3,7 @@
 TARGET=""
 BUILDER=""
 PASS_THROUGH=()
-RELOAD=1
+RELOAD=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -11,8 +11,8 @@ while [[ $# -gt 0 ]]; do
       TARGET="$2"; shift 2 ;;
     -b|--builder)
       BUILDER="$2"; shift 2 ;;
-    --no-reload)
-      RELOAD=0; shift ;;
+    --reload)
+      RELOAD=1; shift ;;
     --)
       shift; PASS_THROUGH+=("$@"); break ;;
     *)
@@ -36,7 +36,7 @@ nh os "${PASS_THROUGH[@]}" "${ARGS[@]}" || exit $?
 
 # After a local switch/test, <nixpkgs> may have moved. nix-direnv only re-evaluates when a watched
 # file changes, so find every direnv project through its GC root and force a rebuild of its env.
-# Opt out with --no-reload.
+# Opt in with --reload.
 reload_direnv_projects() {
   command -v direnv >/dev/null || { echo "reload: direnv not found, skipping" >&2; return 0; }
   local dirs dir failed=()
