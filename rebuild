@@ -3,6 +3,7 @@
 TARGET=""
 BUILDER=""
 PASS_THROUGH=()
+RELOAD=1
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -10,6 +11,8 @@ while [[ $# -gt 0 ]]; do
       TARGET="$2"; shift 2 ;;
     -b|--builder)
       BUILDER="$2"; shift 2 ;;
+    --no-reload)
+      RELOAD=0; shift ;;
     --)
       shift; PASS_THROUGH+=("$@"); break ;;
     *)
@@ -29,4 +32,34 @@ ARGS=()
 export NH_FILE=./hosts.nix
 export NH_ATTRP="${TARGET}"
 
-nh os "${PASS_THROUGH[@]}" "${ARGS[@]}"
+nh os "${PASS_THROUGH[@]}" "${ARGS[@]}" || exit $?
+
+# After a local switch/test, <nixpkgs> may have moved. nix-direnv only re-evaluates when a watched
+# file changes, so find every direnv project through its GC root and force a rebuild of its env.
+# Opt out with --no-reload.
+reload_direnv_projects() {
+  command -v direnv >/dev/null || { echo "reload: direnv not found, skipping" >&2; return 0; }
+  local dirs dir failed=()
+  # Roots look like <project>/.direnv/nix-profile-*; keep projects that still exist and have an .envrc.
+  mapfile -t dirs < <(
+    nix-store --gc --print-roots 2>/dev/null \
+      | awk '{print $1}' | tr -d '"' \
+      | sed -n 's|^\(.*\)/\.direnv/.*|\1|p' | sort -u
+  )
+  for dir in "${dirs[@]}"; do
+    [[ -f "$dir/.envrc" ]] || continue
+    echo "reload: $dir"
+    # Touching .envrc makes nix-direnv (and any open shell's direnv hook) see a change;
+    # `direnv exec` then rebuilds the environment now so the GC root is refreshed too.
+    touch "$dir/.envrc"
+    (cd "$dir" && direnv exec "$dir" true) || failed+=("$dir")
+  done
+  if (( ${#failed[@]} )); then
+    echo "reload: failed for:" >&2
+    printf '  %s\n' "${failed[@]}" >&2
+  fi
+}
+
+if (( RELOAD )) && [[ "$TARGET" == "$HOSTNAME" ]] && [[ "${PASS_THROUGH[0]:-}" == switch || "${PASS_THROUGH[0]:-}" == test ]]; then
+  reload_direnv_projects
+fi

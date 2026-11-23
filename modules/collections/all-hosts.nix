@@ -18,6 +18,10 @@
 
       nixpkgs.config.allowUnfree = true;
 
+      # Make <nixpkgs> (nix-shell, `use nix` in direnv) resolve to the exact nixpkgs this system
+      # is built from, instead of a stale root channel. `npins update nixpkgs` + switch bumps both.
+      nix.nixPath = [ "nixpkgs=${my.sources.nixpkgs}" ];
+
       nix.settings = {
         substituters = [
           "https://cache.olii.nl"
@@ -30,6 +34,10 @@
         download-attempts = 1;
         stalled-download-timeout = 15;
         fallback = true;
+
+        # Keep build outputs and derivations of live GC roots during GC.
+        keep-outputs = true;
+        keep-derivations = true;
       };
 
       # olistrik = {

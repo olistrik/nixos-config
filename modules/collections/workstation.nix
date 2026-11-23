@@ -33,6 +33,10 @@
           doctl
           argocd
 
+          # iac
+          terraform
+          opentofu
+
           # android
           android-tools
 

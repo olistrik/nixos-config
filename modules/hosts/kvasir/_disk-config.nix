@@ -33,7 +33,12 @@ in
                 "--type"
                 "luks2"
               ];
-              settings.allowDiscards = true;
+              settings = {
+                allowDiscards = true;
+                # Measure the volume key into PCR 15 so TPM policies can
+                # require that cryptroot was actually unlocked.
+                crypttabExtraOpts = [ "tpm2-measure-pcr=yes" ];
+              };
               content = {
                 type = "lvm_pv";
                 vg = "kvasir";
