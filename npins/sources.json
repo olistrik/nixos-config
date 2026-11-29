@@ -9,9 +9,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "5e5b88a0c8e56f291a108c2fe9934054d9745b2e",
-      "url": "https://github.com/ryantm/agenix/archive/5e5b88a0c8e56f291a108c2fe9934054d9745b2e.tar.gz",
-      "hash": "sha256-8tKjSQajD3mUND1GaAuaWTcuyUpgcGsh5V+l4ibzC7U="
+      "revision": "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28",
+      "url": "https://github.com/ryantm/agenix/archive/60b6a60f2503f93d131b74c2f7f8600dc6ffbb28.tar.gz",
+      "hash": "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk="
     },
     "ags-config": {
       "type": "Git",
@@ -152,15 +152,15 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "c35c43d2e5be66fe1172a1772fe81d1fa0a6ac96",
-      "url": "https://github.com/BirdeeHub/nix-wrapper-modules/archive/c35c43d2e5be66fe1172a1772fe81d1fa0a6ac96.tar.gz",
-      "hash": "sha256-ozYI9QzZHThJ6gek0zw3U7VWtbij7GWMoIyKeVUHB04="
+      "revision": "58ec472d2543308372934a74323efc0b5546922b",
+      "url": "https://github.com/BirdeeHub/nix-wrapper-modules/archive/58ec472d2543308372934a74323efc0b5546922b.tar.gz",
+      "hash": "sha256-99m27qaukQ/o9YZfuINO74MfK3lFk3+HesgvYATZeZI="
     },
     "nixpkgs": {
       "type": "Channel",
       "name": "nixos-26.05",
-      "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.14979.94c3211b0ee8/nixexprs.tar.xz",
-      "hash": "sha256-pLM4uV148b0eRALcfeaBoiw7K2M77XPihI0iNzxytAw="
+      "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15439.9aa1957a9779/nixexprs.tar.xz",
+      "hash": "sha256-IZIoFLlkJAW0aMWocIJ99SocfGk1WFrUiDZCH1UdUe0="
     },
     "nvf": {
       "type": "Git",
@@ -171,9 +171,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "f6a21f9c22e9ddf9cf88f9faf31d82985058ba14",
-      "url": "https://github.com/notashelf/nvf/archive/f6a21f9c22e9ddf9cf88f9faf31d82985058ba14.tar.gz",
-      "hash": "sha256-iZtLZ2bh2F1dvxiYYQNhXZTy7c2Lw9DpkD+Laq/pcog="
+      "revision": "36c2bc3995208871b1e631a82ab078770c6d6ee1",
+      "url": "https://github.com/notashelf/nvf/archive/36c2bc3995208871b1e631a82ab078770c6d6ee1.tar.gz",
+      "hash": "sha256-q46KN+QmrbACln5iX/I7V7Ho6oQLKJmSK2CLc0SZmxs="
     },
     "tsidp": {
       "type": "Git",
@@ -191,8 +191,8 @@
     "unstable": {
       "type": "Channel",
       "name": "nixos-unstable",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.xz",
-      "hash": "sha256-pAEASBc6wof0S58XcSEdZoQ2iFQDkCnZwH+wFLrkd1Q="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1132319.e713fda5ec9f/nixexprs.tar.xz",
+      "hash": "sha256-SBSMjrMszjivAkz/ppocNu6AF7GIxCeLJvV/V5C1fTg="
     }
   },
   "version": 7
