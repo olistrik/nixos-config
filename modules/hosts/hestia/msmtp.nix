@@ -8,7 +8,6 @@
         isSystemUser = true;
       };
       users.groups.msmtp.members = [
-        "nextcloud"
         "oli"
       ];
 

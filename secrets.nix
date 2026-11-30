@@ -18,6 +18,13 @@ in
     armor = true;
   };
 
+  "secrets/webdav.env.age" = {
+    publicKeys = [
+      hestia
+    ];
+    armor = true;
+  };
+
   "secrets/acme-cloudflare.env.age" = {
     publicKeys = [
       hestia

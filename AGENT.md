@@ -120,6 +120,16 @@ The Alacritty wrapper is at `modules/wrappers/alacritty.nix`. It has a `wrappers
 - Prefer `lib.mkDefault` for user-facing defaults that should be overridable.
 - Prefer `lib.mkOption` with explicit `type`, `default`, and `description` in program modules.
 
+## Network and access control (hestia)
+
+Hestia is reachable from the home LAN and over Tailscale. Nothing technically prevents public access, but every router port is closed and will that way. Hestia is also shared out to several tailnets.
+
+- **Treat Caddy as effectively public to the tailnets.** Tailscale ACLs only work at L3/L4, so anyone allowed to reach 80/443 can reach every vhost.
+- **`tailscale.auth` (`modules/services/caddy-tailscale.nix`) is coarse, per-group, per-service access control.** Tailscale Grants allow L7 decisions but Tailscale does not enforce them; Caddy does, via `tailscale_auth` and `requireCapability` (default `<vhost>/cap/auth` for `*olii.nl`). It decides which groups may see which services. Do not disable it to make a client work; disabling it opens the service to everyone who can reach Caddy.
+- **Secondary purpose:** forwarding the Tailscale identity or capabilities to the app. Prefer tsidp (`idp.olii.nl`) where possible.
+- **Caddy is not concerned with individual users.** With or without `tailscale.auth`, assume several users can reach a route; the app must tell them apart. Apps needing credentials (e.g. WebDAV basic auth) keep them in addition to the grant.
+- **`permitLocal`** deliberately lets LAN clients (`192.168.10.0/24`) skip Tailscale auth, so guests and non-tailscaled devices on the home wifi can use selected services. The main example is `wire.olii.nl` (homewire dashboard), whose own guest role keeps the editor and sensitive devices out of guests' reach.
+
 ## User preferences (captured)
 
 - Terminal: Alacritty (configured via wrapper)

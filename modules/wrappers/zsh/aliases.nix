@@ -58,7 +58,21 @@
         fi
 
         if (( $+commands[git] )); then
-          alias gsw="git switch"
+          # git switch, but jump to the worktree if the branch is checked out in one
+          gsw() {
+            if [ $# -eq 1 ] && [[ "$1" != -* ]]; then
+              local wt
+              wt=$(git worktree list --porcelain 2>/dev/null | awk -v b="refs/heads/$1" '
+                $1 == "worktree" { sub(/^worktree /, ""); path = $0 }
+                $1 == "branch" && $2 == b { print path; exit }
+              ')
+              if [ -n "$wt" ] && [ "$wt" != "$(git rev-parse --show-toplevel 2>/dev/null)" ]; then
+                cd "$wt"
+                return
+              fi
+            fi
+            git switch "$@"
+          }
           alias gaa="git add -A"
           alias gci="git add -i && git commit"
           alias gcs="git commit"

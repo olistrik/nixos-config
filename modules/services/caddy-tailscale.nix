@@ -12,7 +12,17 @@
           {
             options = {
               tailscale = {
-                auth = mkEnableOption "Tailscale authentication via tailscale_auth";
+                auth = mkEnableOption "Tailscale grant-based access control via tailscale_auth" // {
+                  description = ''
+                    Coarse L7 access control, per group and per service. Tailscale ACLs
+                    only act at L3/L4, so anyone who can reach Caddy can reach every
+                    vhost; Grants allow L7 decisions but are only enforced here, by
+                    `tailscale_auth` plus `requireCapability`. Disabling this opens the
+                    vhost to everyone who can reach Caddy. It does not tell the app
+                    which user is calling; the app must still distinguish users. It also
+                    forwards the Tailscale identity/capabilities (prefer tsidp where possible).
+                  '';
+                };
 
                 requireCapability = mkOption {
                   type = types.nullOr types.str;
