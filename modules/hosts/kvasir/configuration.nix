@@ -36,6 +36,7 @@
                                 glab
                                 gh
                                 jq
+                                poppler-utils # pdftotext etc, used by claude
                                 python3
 
                                 firefoxpwa
