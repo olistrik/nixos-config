@@ -119,6 +119,9 @@
       };
     in
     {
+      # Read by the update service via LoadCredential, so root-owned is fine.
+      age.secrets."github-token" = { };
+
       users = {
         groups.nix-cache-automation = { };
         users = {
@@ -180,7 +183,10 @@
               User = "nix-cache-builder";
               Group = "nix-cache-automation";
               InaccessiblePaths = [ "-${signingKeyPath}" ];
-              LoadCredential = "homewire-key:${homewireKeyPath}";
+              LoadCredential = [
+                "homewire-key:${homewireKeyPath}"
+                "github-token:${config.age.secrets."github-token".path}"
+              ];
               ReadWritePaths = [ statePath ];
               Environment = [
                 "HOME=${statePath}"
@@ -209,6 +215,9 @@
               SUMMARY_FILE=${statePath}/last-run-summary
               STATUS_FILE=${statePath}/last-run-status
               HOMEWIRE_KEY="$CREDENTIALS_DIRECTORY/homewire-key"
+              # tack uses this for GitHub API lookups (rate limits / auth).
+              GH_TOKEN="$(cat "$CREDENTIALS_DIRECTORY/github-token")"
+              export GH_TOKEN
 
               export GIT_SSH_COMMAND='${lib.getExe pkgs.openssh} -i '"$HOMEWIRE_KEY"' -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${githubKnownHosts}'
               # tack may not propagate GIT_SSH_COMMAND to git
