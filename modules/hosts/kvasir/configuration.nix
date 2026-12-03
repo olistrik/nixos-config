@@ -27,6 +27,11 @@
                         age.identityPaths = [ "/persist/age/kvasir-identity" ];
                         environment.shellAliases.agenix = "agenix -i /persist/age/kvasir-identity";
 
+                        # GitHub API token for `tack update` (rate limits). Scoped to the one
+                        # command via an alias rather than exported into every process.
+                        age.secrets."github-token".owner = "oli";
+                        environment.shellAliases.tack = ''GH_TOKEN="$(cat /run/agenix/github-token)" command tack'';
+
                         # Make the real GPU framebuffer available in the initrd so
                         # Plymouth is visible before the LUKS prompt appears.
                         boot.initrd.kernelModules = [ "amdgpu" ];

@@ -21,6 +21,7 @@ in
   "secrets/github-token.age" = {
     publicKeys = [
       hestia
+      kvasir
     ];
     armor = true;
   };
