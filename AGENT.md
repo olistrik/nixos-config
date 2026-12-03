@@ -2,14 +2,14 @@
 
 ## Structure
 
-**Non-flake** NixOS configuration using **npins** for pinning sources. No snowfall-lib, no flake-parts.
+**Non-flake** NixOS configuration using **tack** for pinning sources. No snowfall-lib, no flake-parts.
 
 Self-referential `my` context via fixed-point recursion in `default.nix`:
 
 ```nix
 # default.nix bootstraps:
 my = {
-  sources = (import ./npins) // args;
+  sources = (import ./.tack) // args;
   lib = import ./lib.nix { inherit my; };
   pkgs = import ./packages.nix { inherit my; };
   modules = import ./modules.nix { inherit my; };
@@ -78,7 +78,7 @@ Custom plugin modules or options not yet upstream in nvf. Files in `modules/nvf/
 
 ## Wrappers (nix-wrapper-modules)
 
-Source: `github:BirdeeHub/nix-wrapper-modules` (pinned in npins).
+Source: `github:BirdeeHub/nix-wrapper-modules` (pinned in tack).
 
 Each wrapped program has two attrsets:
 

@@ -1,0 +1,161 @@
+{
+  "$declared": {
+    "agenix": "github:ryantm/agenix/main",
+    "ags-config": "github:olistrik/ags-config/main",
+    "caffiend": "github:olistrik/caffiend/main",
+    "disko": "github:nix-community/disko",
+    "flake-compat": "github:NixOS/flake-compat",
+    "glitchpaper": "github:olistrik/glitch-paper/main",
+    "homewire": "git+ssh://git@github.com/olistrik/homewire.git?ref=main",
+    "impermanence": "github:nix-community/impermanence/master",
+    "lanzaboote": "github:nix-community/lanzaboote",
+    "nix-fast-build": "github:Mic92/nix-fast-build",
+    "nix-wrapper-modules": "github:BirdeeHub/nix-wrapper-modules/main",
+    "nixpkgs": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz",
+    "nvf": "github:notashelf/nvf/main",
+    "tsidp": "github:olistrik/tsidp/unix-socket-pr",
+    "unstable": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+  },
+  "agenix": {
+    "type": "github",
+    "owner": "ryantm",
+    "repo": "agenix",
+    "rev": "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28",
+    "narHash": "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk=",
+    "lastModified": 1795823210,
+    "public": true
+  },
+  "ags-config": {
+    "type": "github",
+    "owner": "olistrik",
+    "repo": "ags-config",
+    "rev": "52b30ec110f60d94e50bff29c8390cb25bf11b5a",
+    "narHash": "sha256-41d8rzvpjfm/2wLSJTZXvl0frHA4qvBl3GtOunm5yVQ=",
+    "lastModified": 1791824093,
+    "public": true
+  },
+  "caffiend": {
+    "type": "github",
+    "owner": "olistrik",
+    "repo": "caffiend",
+    "rev": "61d208c903862835e1525af35e1608517b724dfd",
+    "narHash": "sha256-HQLcQmNwRScqnxG2+NVBmneIvjIWhIHn3qAsqayOxBc=",
+    "lastModified": 1793989344,
+    "public": true
+  },
+  "disko": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "disko",
+    "rev": "de5708739256238fb912c62f03988815db89ec9a",
+    "narHash": "sha256-CNzzBsRhq7gg4BMBuTDObiWDH/rFYHEuDRVOwCcwXw4=",
+    "lastModified": 1768920986,
+    "public": true,
+    "tag": "v1.13.0",
+    "version": "1.13.0"
+  },
+  "flake-compat": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "flake-compat",
+    "rev": "ff81ac966bb2cae68946d5ed5fc4994f96d0ffec",
+    "narHash": "sha256-NeCCThCEP3eCl2l/+27kNNK7QrwZB1IJCrXfrbv5oqU=",
+    "lastModified": 1733328505,
+    "public": true,
+    "tag": "v1.1.0",
+    "version": "1.1.0"
+  },
+  "glitchpaper": {
+    "type": "github",
+    "owner": "olistrik",
+    "repo": "glitch-paper",
+    "rev": "8fc951a649e54ff0f1255fa65e12c07a6bb5e04a",
+    "narHash": "sha256-Bl5NiKHVOZbtiveQ0FN1KLhZbOhEc/N87EY6U1iGDrs=",
+    "lastModified": 1791203722,
+    "public": true
+  },
+  "homewire": {
+    "type": "git",
+    "url": "ssh://git@github.com/olistrik/homewire.git",
+    "ref": "main",
+    "rev": "1abab13ab42c7ab78508ef50d14246624fd25b3e",
+    "narHash": "sha256-boFxv2GOeP2j/YAokxibRe+outryGvMuRAcQ42PTrjk=",
+    "lastModified": 1793045289
+  },
+  "impermanence": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "impermanence",
+    "rev": "fa627f4c8b8e92f58f58a73d99ee4e1304e64eb2",
+    "narHash": "sha256-s0TeXWG5Ci75Y/Hzon0Z7NrN/fG773Rc54/z6oPFszQ=",
+    "lastModified": 1792739756,
+    "public": true
+  },
+  "lanzaboote": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "lanzaboote",
+    "rev": "7c9a54a7f87b4539ddbd8bda09a8a5f5f9361aa9",
+    "narHash": "sha256-hqijVSEETttmo8Okql9/LG0Ua34hdciKW1a5zzlj8mU=",
+    "lastModified": 1782141370,
+    "archive": {
+      "hash": "sha256-QslsrvOUScuB/XcsIr8YznLYrXajJhLhSULDvGl6pD4=",
+      "outHash": "sha256-ENCtoYLtziPTa++eS3l9mrSdH6FBJGlmQVmgwilvl3w="
+    },
+    "public": true,
+    "tag": "v1.2.0",
+    "version": "1.2.0"
+  },
+  "nix-fast-build": {
+    "type": "github",
+    "owner": "Mic92",
+    "repo": "nix-fast-build",
+    "rev": "7ded99eaf9c714caa99756b1384ec9d021269710",
+    "narHash": "sha256-W356WzCAIrkCq8nQeZHpg541uA3drlotn0KarZTgXOc=",
+    "lastModified": 1795072075,
+    "public": true,
+    "tag": "2.1.0",
+    "version": "2.1.0"
+  },
+  "nix-wrapper-modules": {
+    "type": "github",
+    "owner": "BirdeeHub",
+    "repo": "nix-wrapper-modules",
+    "rev": "435c4e34a9408a7d07dc9704f92ebea82b17862f",
+    "narHash": "sha256-pXv3E8ei4Hsd1l3NottmyyRiLNwCrBXjzN39jmhu2Ms=",
+    "lastModified": 1796137493,
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15577.02c2b5b48355/nixexprs.tar.xz?lastModified=1796214477&rev=02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
+    "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
+    "narHash": "sha256-ZObsgHd2N7Qsy3bofHrALI6B64LeCo+rVyVls86RaCs=",
+    "lastModified": 1796214477
+  },
+  "nvf": {
+    "type": "github",
+    "owner": "notashelf",
+    "repo": "nvf",
+    "rev": "9dc5dde27c3b41162f0762d6ad216e611c323379",
+    "narHash": "sha256-2+JsZxR3GzRDrThGKZOyG+LMeAfH0stib7RLyY8xbZ0=",
+    "lastModified": 1796224063,
+    "public": true
+  },
+  "tsidp": {
+    "type": "github",
+    "owner": "olistrik",
+    "repo": "tsidp",
+    "rev": "53769d41f4916beb39043706f08c2fe858051aaa",
+    "narHash": "sha256-EXFHS1f/zoKGS03XMI/OBi+lJPNF/DhOiwlIeYVYGoI=",
+    "lastModified": 1781773887,
+    "public": true
+  },
+  "unstable": {
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.xz?lastModified=1796087880&rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
+    "lastModified": 1796087880
+  }
+}

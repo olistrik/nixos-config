@@ -19,8 +19,14 @@
       nixpkgs.config.allowUnfree = true;
 
       # Make <nixpkgs> (nix-shell, `use nix` in direnv) resolve to the exact nixpkgs this system
-      # is built from, instead of a stale root channel. `npins update nixpkgs` + switch bumps both.
+      # is built from, instead of a stale root channel. `tack update nixpkgs` + switch bumps both.
       nix.nixPath = [ "nixpkgs=${my.sources.nixpkgs}" ];
+
+      # Same for flake refs: `nix shell nixpkgs#foo` uses the tack pin, not the global registry.
+      nix.registry.nixpkgs.to = {
+        type = "path";
+        path = "${my.sources.nixpkgs}";
+      };
 
       nix.settings = {
         substituters = [
@@ -111,7 +117,7 @@
 
       environment.systemPackages = with pkgs; [
         # Version Control
-        npins
+        tack
 
         # Fetchers
         wget

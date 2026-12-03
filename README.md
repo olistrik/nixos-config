@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> I've reciently migrated from flakes to bare nix with npins. I've also noticed
+> I've reciently migrated from flakes to bare nix with tack. I've also noticed
 > this repo gets a suprising number of clones which I'm assuming is just bots
 > being botty. However, if I've broken your flake config (sorry about that),
 > you can fix it by pointing the input at the
@@ -119,12 +119,12 @@ have with lib and modules.
 
 # Hestia cache warmer
 
-Hestia updates `npins` weekly, builds the `thoth` and `hestia` system
+Hestia updates `tack` pins weekly, builds the `thoth` and `hestia` system
 closures, and retains them as GC roots for `cache.olii.nl`. This lets normal
 weekly updates substitute pre-built results from the cache.
 
 The builder accepts only an SSH-signed `master` tip. Personal signing keys may
-change configuration; Hestia's signing key may create only `npins` updates.
+change configuration; Hestia's signing key may create only tack pin updates.
 It evaluates and builds as an unprivileged user, then a separate publisher
 signs and fast-forward pushes a successful pin-only update. Its persistent
 state and repository-scoped SSH keys are under `/persist/nix-cache-builder/`.
@@ -133,14 +133,14 @@ state and repository-scoped SSH keys are under `/persist/nix-cache-builder/`.
 
 ## shell.nix
 
-Here is a simple shell using npins with my full nvim config.
+Here is a simple shell using tack with my full nvim config.
 
 ```nix
 let
-  sources = import ./npins;
-  # npins add channel nixos-25.11 --name nixpkgs
+  sources = import ./.tack;
+  # tack add nixpkgs https://channels.nixos.org/nixos-25.11/nixexprs.tar.xz --fetch
   pkgs = import sources.nixpkgs { };
-  # npins add github olistrik nixos-config --name olistrik
+  # tack add olistrik github:olistrik/nixos-config --fetch
   olistrik = import sources.olistrik {
     # optional; equivalent to `flake.inputs.nixpkgs.follows`;
     inherit (sources) nixpkgs;
