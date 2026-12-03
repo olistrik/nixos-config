@@ -73,9 +73,9 @@
 
           while IFS= read -r changed; do
             case "$changed" in
-              npins/sources.json|npins/default.nix) ;;
+              .tack/pins.lock.json) ;;
               *)
-                echo "refusing non-npins path in bot commit $commit: $changed" >&2
+                echo "refusing non-tack path in bot commit $commit: $changed" >&2
                 return 1
                 ;;
             esac
@@ -168,7 +168,7 @@
 
         services = {
           "build-all-systems" = {
-            description = "Update trusted npins and build all NixOS systems";
+            description = "Update trusted tack pins and build all NixOS systems";
             after = [ "network-online.target" ];
             wants = [ "network-online.target" ];
             unitConfig = {
@@ -195,7 +195,7 @@
               git
               jq
               nix
-              npins
+              tack
               openssh
             ];
             script = ''
@@ -211,7 +211,7 @@
               HOMEWIRE_KEY="$CREDENTIALS_DIRECTORY/homewire-key"
 
               export GIT_SSH_COMMAND='${lib.getExe pkgs.openssh} -i '"$HOMEWIRE_KEY"' -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${githubKnownHosts}'
-              # npins 0.4.1 does not propagate GIT_SSH_COMMAND to git
+              # tack may not propagate GIT_SSH_COMMAND to git
               # ls-remote. Make the systemd credential its conventional SSH
               # identity for this service invocation as well.
               ln -sfn "$HOMEWIRE_KEY" "$HOME/.ssh/id_ed25519"
@@ -243,22 +243,21 @@
               git -C "$REPOSITORY" reset --hard "$TIP"
               git -C "$REPOSITORY" clean -fdx
 
-              OLD_PINS="$(cat "$REPOSITORY/npins/sources.json")"
+              OLD_PINS="$(cat "$REPOSITORY/.tack/pins.lock.json")"
 
-              npins --directory "$REPOSITORY/npins" upgrade
-              npins --directory "$REPOSITORY/npins" update
+              (cd "$REPOSITORY" && tack update)
 
               while IFS= read -r changed; do
                 case "$changed" in
-                  npins/sources.json|npins/default.nix) ;;
+                  .tack/pins.lock.json) ;;
                   *)
-                    echo "npins modified an unexpected path: $changed" >&2
+                    echo "tack modified an unexpected path: $changed" >&2
                     exit 1
                     ;;
                 esac
               done < <(git -C "$REPOSITORY" status --short | sed 's/^...//')
 
-              NEW_PINS="$(cat "$REPOSITORY/npins/sources.json")"
+              NEW_PINS="$(cat "$REPOSITORY/.tack/pins.lock.json")"
 
               # Best-effort: GitHub gives us a commit date for a revision pin.
               # Anything else (a non-GitHub source, or a rate-limited/offline
@@ -272,20 +271,20 @@
 
               CHANGED_PINS="$(
                 jq -n --argjson old "$OLD_PINS" --argjson new "$NEW_PINS" '
-                  ($old.pins // {}) as $o
-                  | ($new.pins // {}) as $n
+                  $old as $o
+                  | $new as $n
                   | [ $n | keys[] as $name
-                      | select($o[$name] != null)
-                      | select($o[$name].revision != $n[$name].revision)
+                      | select($o[$name] != null and ($n[$name] | type) == "object" and $n[$name].rev != null)
+                      | select($o[$name].rev != $n[$name].rev)
                       | {
                           name: $name,
-                          oldRevision: $o[$name].revision,
-                          newRevision: $n[$name].revision,
-                          oldVersion: ($o[$name].version // null),
-                          newVersion: ($n[$name].version // null),
-                          owner: ($n[$name].repository.owner // null),
-                          repo: ($n[$name].repository.repo // null),
-                          isGitHub: (($n[$name].repository.type // "") == "GitHub")
+                          oldRevision: $o[$name].rev,
+                          newRevision: $n[$name].rev,
+                          oldVersion: ($o[$name].tag // null),
+                          newVersion: ($n[$name].tag // null),
+                          owner: ($n[$name].owner // null),
+                          repo: ($n[$name].repo // null),
+                          isGitHub: (($n[$name].type // "") == "github")
                         }
                     ]
                 '
@@ -439,11 +438,11 @@
                 echo "ok" >"$STATUS_FILE"
               fi
 
-              if git -C "$REPOSITORY" diff --quiet -- npins; then
+              if git -C "$REPOSITORY" diff --quiet -- .tack; then
                 printf '%s\n' "$TIP" >"$LAST_ACCEPTED"
                 echo "pins are already current; nothing to publish"
               else
-                DIFF_HASH="$(git -C "$REPOSITORY" diff --binary HEAD -- npins | sha256sum | cut -d' ' -f1)"
+                DIFF_HASH="$(git -C "$REPOSITORY" diff --binary HEAD -- .tack | sha256sum | cut -d' ' -f1)"
                 STATUS="ok"
                 if [[ ''${#FAILED_SYSTEMS[@]} -gt 0 ]]; then
                   STATUS="failed"
@@ -508,11 +507,11 @@
                   echo "refusing to resume with a dirty working tree" >&2
                   exit 1
                 fi
-                ACTUAL_DIFF_HASH="$(git_safe diff --binary "$BASE" HEAD -- npins | sha256sum | cut -d' ' -f1)"
+                ACTUAL_DIFF_HASH="$(git_safe diff --binary "$BASE" HEAD -- .tack | sha256sum | cut -d' ' -f1)"
                 CHANGED_PATHS="$(git_safe diff --name-only "$BASE" HEAD)"
                 RESUMING=1
               else
-                ACTUAL_DIFF_HASH="$(git_safe diff --binary HEAD -- npins | sha256sum | cut -d' ' -f1)"
+                ACTUAL_DIFF_HASH="$(git_safe diff --binary HEAD -- .tack | sha256sum | cut -d' ' -f1)"
                 CHANGED_PATHS="$(git_safe status --short | sed 's/^...//')"
               fi
 
@@ -523,7 +522,7 @@
 
               while IFS= read -r changed; do
                 case "$changed" in
-                  npins/sources.json|npins/default.nix) ;;
+                  .tack/pins.lock.json) ;;
                   *)
                     echo "refusing unexpected publication path: $changed" >&2
                     exit 1
@@ -534,8 +533,8 @@
               if [[ "$RESUMING" == 1 ]]; then
                 echo "resuming publication of existing pin commit $(git_safe rev-parse HEAD)"
               else
-                git_safe checkout -B npins-update "$BASE"
-                git_safe add -- npins/sources.json npins/default.nix
+                git_safe checkout -B tack-update "$BASE"
+                git_safe add -- .tack/pins.lock.json
                 git \
                   -c safe.directory="$REPOSITORY" \
                   -C "$REPOSITORY" \
@@ -545,7 +544,7 @@
                   -c user.name=Hestia \
                   -c user.email=nix-cache-builder@hestia \
                   -c user.signingKey="$SIGNING_KEY" \
-                  commit -S -m 'chore: update npins'
+                  commit -S -m 'chore: update tack pins'
               fi
 
               COMMIT="$(git_safe rev-parse HEAD)"
@@ -553,26 +552,26 @@
 
               export GIT_SSH_COMMAND='${lib.getExe pkgs.openssh} -i '"$SIGNING_KEY"' -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${githubKnownHosts}'
 
-              if git_safe ls-remote --exit-code ${pushUrl} refs/heads/npins-update >/dev/null 2>&1; then
-                git_safe fetch ${pushUrl} +refs/heads/npins-update:refs/remotes/origin/npins-update
-                EXISTING_UPDATE="$(git_safe rev-parse refs/remotes/origin/npins-update)"
+              if git_safe ls-remote --exit-code ${pushUrl} refs/heads/tack-update >/dev/null 2>&1; then
+                git_safe fetch ${pushUrl} +refs/heads/tack-update:refs/remotes/origin/tack-update
+                EXISTING_UPDATE="$(git_safe rev-parse refs/remotes/origin/tack-update)"
                 git_safe fetch ${pushUrl} +refs/heads/master:refs/remotes/origin/master
                 if git_safe merge-base --is-ancestor "$EXISTING_UPDATE" refs/remotes/origin/master; then
-                  echo "npins-update head $EXISTING_UPDATE is already merged into master; replacing it"
+                  echo "tack-update head $EXISTING_UPDATE is already merged into master; replacing it"
                 elif ! ${verifyCommit} "$REPOSITORY" "$EXISTING_UPDATE" --require-bot; then
-                  echo "refusing to overwrite npins-update: existing head $EXISTING_UPDATE is not a bot commit" >&2
+                  echo "refusing to overwrite tack-update: existing head $EXISTING_UPDATE is not a bot commit" >&2
                   exit 1
                 fi
               fi
 
-              git_safe push --force ${pushUrl} HEAD:refs/heads/npins-update
+              git_safe push --force ${pushUrl} HEAD:refs/heads/tack-update
 
               if [[ "$STATUS" == "ok" ]]; then
                 git_safe push ${pushUrl} HEAD:refs/heads/master
                 printf '%s\n' "$COMMIT" >"$LAST_ACCEPTED"
                 echo "published signed pin update $COMMIT to master"
               else
-                echo "left failing pin update $COMMIT on npins-update for manual investigation"
+                echo "left failing pin update $COMMIT on tack-update for manual investigation"
               fi
 
               rm -f "$PUBLISH_REQUEST"

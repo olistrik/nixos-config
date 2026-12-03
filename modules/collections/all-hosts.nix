@@ -19,7 +19,7 @@
       nixpkgs.config.allowUnfree = true;
 
       # Make <nixpkgs> (nix-shell, `use nix` in direnv) resolve to the exact nixpkgs this system
-      # is built from, instead of a stale root channel. `npins update nixpkgs` + switch bumps both.
+      # is built from, instead of a stale root channel. `tack update nixpkgs` + switch bumps both.
       nix.nixPath = [ "nixpkgs=${my.sources.nixpkgs}" ];
 
       nix.settings = {
@@ -111,7 +111,7 @@
 
       environment.systemPackages = with pkgs; [
         # Version Control
-        npins
+        tack
 
         # Fetchers
         wget

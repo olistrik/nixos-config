@@ -3,7 +3,7 @@ args@{
 }:
 let
   my = {
-    sources = (import ./npins) // args;
+    sources = (import ./.tack) // args;
     pubkey = import ./pubkeys.nix;
     lib = import ./lib.nix { inherit my; };
     pkgs = import ./packages.nix { inherit my; };

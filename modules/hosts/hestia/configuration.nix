@@ -20,7 +20,7 @@
 
       # Deliberately not "weekly" (Monday 00:00): that collides with the
       # build-all-systems timer, and running both against the store at once
-      # can GC a source path npins just fetched mid-evaluation.
+      # can GC a source path tack just fetched mid-evaluation.
       nix.gc = {
         automatic = true;
         dates = "Thu 03:00";
