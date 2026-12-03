@@ -119,9 +119,6 @@
       };
     in
     {
-      # Read by the update service via LoadCredential, so root-owned is fine.
-      age.secrets."github-token" = { };
-
       users = {
         groups.nix-cache-automation = { };
         users = {
@@ -183,10 +180,7 @@
               User = "nix-cache-builder";
               Group = "nix-cache-automation";
               InaccessiblePaths = [ "-${signingKeyPath}" ];
-              LoadCredential = [
-                "homewire-key:${homewireKeyPath}"
-                "github-token:${config.age.secrets."github-token".path}"
-              ];
+              LoadCredential = "homewire-key:${homewireKeyPath}";
               ReadWritePaths = [ statePath ];
               Environment = [
                 "HOME=${statePath}"
@@ -215,9 +209,6 @@
               SUMMARY_FILE=${statePath}/last-run-summary
               STATUS_FILE=${statePath}/last-run-status
               HOMEWIRE_KEY="$CREDENTIALS_DIRECTORY/homewire-key"
-              # tack uses this for GitHub API lookups (rate limits / auth).
-              GH_TOKEN="$(cat "$CREDENTIALS_DIRECTORY/github-token")"
-              export GH_TOKEN
 
               export GIT_SSH_COMMAND='${lib.getExe pkgs.openssh} -i '"$HOMEWIRE_KEY"' -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${githubKnownHosts}'
               # tack may not propagate GIT_SSH_COMMAND to git
@@ -280,6 +271,7 @@
 
               CHANGED_PINS="$(
                 jq -n --argjson old "$OLD_PINS" --argjson new "$NEW_PINS" '
+                  def gh($p): (($p.url // "") | capture("github\\.com[/:]+(?<o>[^/]+)/(?<r>[^/.]+)")? // {});
                   $old as $o
                   | $new as $n
                   | [ $n | keys[] as $name
@@ -291,9 +283,9 @@
                           newRevision: $n[$name].rev,
                           oldVersion: ($o[$name].tag // null),
                           newVersion: ($n[$name].tag // null),
-                          owner: ($n[$name].owner // null),
-                          repo: ($n[$name].repo // null),
-                          isGitHub: (($n[$name].type // "") == "github")
+                          owner: ($n[$name].owner // gh($n[$name]).o // null),
+                          repo: ($n[$name].repo // gh($n[$name]).r // null),
+                          isGitHub: (($n[$name].type // "") == "github" or (gh($n[$name]).o != null))
                         }
                     ]
                 '

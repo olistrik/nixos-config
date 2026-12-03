@@ -18,14 +18,6 @@ in
     armor = true;
   };
 
-  "secrets/github-token.age" = {
-    publicKeys = [
-      hestia
-      kvasir
-    ];
-    armor = true;
-  };
-
   "secrets/webdav.env.age" = {
     publicKeys = [
       hestia

@@ -64,46 +64,46 @@ url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz"
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
 
 [inputs.agenix]
-url = "github:ryantm/agenix/main"
+url = "git+https://github.com/ryantm/agenix?ref=main"
 
 [inputs.ags-config]
-url = "github:olistrik/ags-config/main"
+url = "git+https://github.com/olistrik/ags-config?ref=main"
 
 [inputs.caffiend]
-url = "github:olistrik/caffiend/main"
+url = "git+https://github.com/olistrik/caffiend?ref=main"
 
 [inputs.glitchpaper]
-url = "github:olistrik/glitch-paper/main"
+url = "git+https://github.com/olistrik/glitch-paper?ref=main"
 
 [inputs.impermanence]
-url = "github:nix-community/impermanence/master"
+url = "git+https://github.com/nix-community/impermanence?ref=master"
 
 [inputs.nix-wrapper-modules]
-url = "github:BirdeeHub/nix-wrapper-modules/main"
+url = "git+https://github.com/BirdeeHub/nix-wrapper-modules?ref=main"
 
 [inputs.nvf]
-url = "github:notashelf/nvf/main"
+url = "git+https://github.com/notashelf/nvf?ref=main"
 
 [inputs.tsidp]
-url = "github:olistrik/tsidp/unix-socket-pr"
+url = "git+https://github.com/olistrik/tsidp?ref=unix-socket-pr"
 
 [inputs.homewire]
 url = "git+ssh://git@github.com/olistrik/homewire.git?ref=main"
 frozen = "1abab13ab42c7ab78508ef50d14246624fd25b3e"
 
 [inputs.disko]
-url = "github:nix-community/disko"
+url = "git+https://github.com/nix-community/disko"
 tag = "v{version}"
 
 [inputs.flake-compat]
-url = "github:NixOS/flake-compat"
+url = "git+https://github.com/NixOS/flake-compat"
 tag = "v{version}"
 
 [inputs.lanzaboote]
-url = "github:nix-community/lanzaboote"
+url = "git+https://github.com/nix-community/lanzaboote"
 tag = "v{version}"
 frozen = "7c9a54a7f87b4539ddbd8bda09a8a5f5f9361aa9"
 
 [inputs.nix-fast-build]
-url = "github:Mic92/nix-fast-build"
+url = "git+https://github.com/Mic92/nix-fast-build"
 tag = "{version}"
