@@ -43,22 +43,18 @@
   "disko": {
     "type": "git",
     "url": "https://github.com/nix-community/disko",
-    "ref": "refs/tags/v1.13.0",
-    "rev": "de5708739256238fb912c62f03988815db89ec9a",
-    "narHash": "sha256-CNzzBsRhq7gg4BMBuTDObiWDH/rFYHEuDRVOwCcwXw4=",
-    "lastModified": 1768920986,
-    "tag": "v1.13.0",
-    "version": "1.13.0"
+    "ref": "HEAD",
+    "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
+    "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
+    "lastModified": 1796026689
   },
   "flake-compat": {
     "type": "git",
     "url": "https://github.com/NixOS/flake-compat",
-    "ref": "refs/tags/v1.1.0",
-    "rev": "ff81ac966bb2cae68946d5ed5fc4994f96d0ffec",
-    "narHash": "sha256-NeCCThCEP3eCl2l/+27kNNK7QrwZB1IJCrXfrbv5oqU=",
-    "lastModified": 1733328505,
-    "tag": "v1.1.0",
-    "version": "1.1.0"
+    "ref": "HEAD",
+    "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+    "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+    "lastModified": 1767039857
   },
   "glitchpaper": {
     "type": "git",
@@ -71,10 +67,10 @@
   "homewire": {
     "type": "git",
     "url": "ssh://git@github.com/olistrik/homewire.git",
-    "ref": "main",
-    "rev": "1abab13ab42c7ab78508ef50d14246624fd25b3e",
-    "narHash": "sha256-boFxv2GOeP2j/YAokxibRe+outryGvMuRAcQ42PTrjk=",
-    "lastModified": 1793045289
+    "ref": "refs/heads/main",
+    "rev": "546e3151c3707dec7555ef4942a02337881de02b",
+    "narHash": "sha256-Wd5wQ0SRV0+pWvk0VY0BYHfTPUOVRDlHtVbTPY8pxB0=",
+    "lastModified": 1793045494
   },
   "impermanence": {
     "type": "git",
@@ -88,36 +84,31 @@
     "type": "git",
     "url": "https://github.com/nix-community/lanzaboote",
     "ref": "HEAD",
-    "rev": "7c9a54a7f87b4539ddbd8bda09a8a5f5f9361aa9",
-    "narHash": "sha256-hqijVSEETttmo8Okql9/LG0Ua34hdciKW1a5zzlj8mU=",
-    "lastModified": 1782141370,
-    "tag": "v1.2.0",
-    "version": "1.2.0"
+    "rev": "69c7f74b872aae4f360bdd0050106e0fddfed7aa",
+    "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs=",
+    "lastModified": 1794657966
   },
   "nix-fast-build": {
     "type": "git",
     "url": "https://github.com/Mic92/nix-fast-build",
-    "ref": "refs/tags/2.1.0",
-    "rev": "7ded99eaf9c714caa99756b1384ec9d021269710",
-    "narHash": "sha256-W356WzCAIrkCq8nQeZHpg541uA3drlotn0KarZTgXOc=",
-    "lastModified": 1795072075,
-    "tag": "2.1.0",
-    "version": "2.1.0"
+    "ref": "HEAD",
+    "rev": "c2a475c4a62893680331a8dfbbb26a4a8c12d602",
+    "narHash": "sha256-vBgaGH1aQ31coVD4gqu32tyNkFwylBmB5RI/kkZMS8s=",
+    "lastModified": 1796123178
   },
   "nix-wrapper-modules": {
     "type": "git",
     "url": "https://github.com/BirdeeHub/nix-wrapper-modules",
     "ref": "refs/heads/main",
-    "rev": "435c4e34a9408a7d07dc9704f92ebea82b17862f",
-    "narHash": "sha256-pXv3E8ei4Hsd1l3NottmyyRiLNwCrBXjzN39jmhu2Ms=",
-    "lastModified": 1796137493
+    "rev": "acb68df0aab906f1200454e76e7ee0d2447d071a",
+    "narHash": "sha256-rRhyS2CChFzN92stuexJ88aUs2oYT/7KVMqiwCQHZqM=",
+    "lastModified": 1796515603
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15577.02c2b5b48355/nixexprs.tar.xz?lastModified=1796214477&rev=02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
-    "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
-    "narHash": "sha256-ZObsgHd2N7Qsy3bofHrALI6B64LeCo+rVyVls86RaCs=",
-    "lastModified": 1796214477
+    "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15642.64ac961a07ff/nixexprs.tar.xz",
+    "rev": "64ac961a07ffd23b52f06ae9f6e6fc84dad7906e",
+    "narHash": "sha256-10bsaG2BIFKfhFlMGsv6dEnUpA7qUwlQk8UFsfd3nh8="
   },
   "nvf": {
     "type": "git",
@@ -137,9 +128,8 @@
   },
   "unstable": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.xz?lastModified=1796087880&rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.xz",
     "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-    "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
-    "lastModified": 1796087880
+    "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4="
   }
 }
