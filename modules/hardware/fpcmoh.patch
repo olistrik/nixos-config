@@ -2203,48 +2203,36 @@ index 0000000..ec5883d
 +
 +#endif // __FPCLIB_API_H__
 diff --git a/libfprint/meson.build b/libfprint/meson.build
-index 2316b14..1d8c03e 100644
 --- a/libfprint/meson.build
 +++ b/libfprint/meson.build
-@@ -149,6 +149,8 @@ driver_sources = {
-         [ 'drivers/goodixmoc/goodix.c', 'drivers/goodixmoc/goodix_proto.c' ],
-     'fpcmoc' :
-         [ 'drivers/fpcmoc/fpc.c' ],
-+    'fpcmoh' :
-+        [ 'drivers/fpcmoh/fpc.c' ],
-     'realtek' :
-         [ 'drivers/realtek/realtek.c' ],
-     'focaltech_moc' :
-@@ -166,6 +168,8 @@ helper_sources = {
-         [ ],
-     'udev' :
-         [ ],
-+    'fpcbep' :
-+        [ ],
-     'virtual' :
-         [ 'drivers/virtual-device-listener.c' ],
+@@ -135,6 +135,7 @@
+         'drivers/goodixmoc/goodix_proto.c',
+     ),
+     'fpcmoc' : files('drivers/fpcmoc/fpc.c'),
++    'fpcmoh' : files('drivers/fpcmoh/fpc.c'),
+     'realtek' : files('drivers/realtek/realtek.c'),
+     'focaltech_moc' : files('drivers/focaltech_moc/focaltech_moc.c'),
+     'mafpmoc' : files('drivers/mafpmoc/mafpmoc.c'),
+@@ -148,6 +149,7 @@
+     'openssl': files(),
+     'pixman': files(),
+     'udev': files(),
++    'fpcbep': files(),
+     'virtual': files('drivers/virtual-device-listener.c'),
  }
+ 
 diff --git a/meson.build b/meson.build
-index 19c06ac..15288c7 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -136,6 +136,7 @@ default_drivers = [
-     'goodixmoc',
-     'nb1010',
-     'fpcmoc',
-+    'fpcmoh',
-     'realtek',
-     'focaltech_moc',
- ]
-@@ -205,6 +206,7 @@ driver_helper_mapping = {
-     'aes4000' : [ 'aeslib', 'aes3k' ],
-     'uru4000' : [ 'openssl' ],
-     'elanspi' : [ 'udev' ],
-+    'fpcmoh' :  [ 'fpcbep' ],
-     'virtual_image'          : [ 'virtual' ],
-     'virtual_device'         : [ 'virtual' ],
-     'virtual_device_storage' : [ 'virtual' ],
-@@ -278,6 +280,13 @@ foreach i : driver_helpers
+@@ -143,6 +143,7 @@
+     'goodixmoc': {},
+     'nb1010': {},
+     'fpcmoc': {},
++    'fpcmoh': { 'helper': ['fpcbep'] },
+     'realtek': {},
+     'focaltech_moc': {},
+     'mafpmoc': {},
+@@ -254,6 +255,13 @@
          libfprint_conf.set10('HAVE_UDEV', true)
  
          optional_deps += gudev_dep

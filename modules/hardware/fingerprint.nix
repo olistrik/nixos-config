@@ -33,12 +33,14 @@
               ninja -C build install
               runHook postInstall
             '';
-            # fpcmoh.patch is pinned to the commit before furcom's rewrite for
-            # libfprint v1.94.100+ (github.com/furcom/libfprint-10a5-9800),
-            # rebased to apply with zero fuzz against nixos-26.05's libfprint
-            # 1.94.10. When bumping nixpkgs, `patch --fuzz=0` means a
-            # meson.build restructuring upstream will hard-fail the build
-            # instead of silently mis-patching; if that happens, check
+            # fpcmoh.patch is furcom's patch (github.com/furcom/libfprint-10a5-9800),
+            # with its two meson.build hunks rebased by hand to apply with zero
+            # fuzz against nixos-26.11's libfprint 1.94.100. Upstream's own
+            # 1.94.100+ patch does not apply there: nixpkgs' tree has extra
+            # drivers (focaltech_moc, mafpmoc, secugen) next to fpcmoc. When
+            # bumping nixpkgs, `patch --fuzz=0` means a meson.build
+            # restructuring upstream will hard-fail the build instead of
+            # silently mis-patching; if that happens, check
             # https://github.com/furcom/libfprint-10a5-9800/commits/main
             # for a commit whose patch matches the new libfprint version.
             patches = (attrs.patches or [ ]) ++ [ ./fpcmoh.patch ];
