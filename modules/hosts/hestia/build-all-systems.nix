@@ -195,7 +195,7 @@
               git
               jq
               nix
-              tack
+              config.programs.tack.package
               openssh
             ];
             script = ''
