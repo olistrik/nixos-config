@@ -26,14 +26,12 @@
       boot.loader.efi.canTouchEfiVariables = true;
       boot.loader.efi.efiSysMountPoint = "/boot/efi";
 
-      boot.initrd.systemd.enable = true;
-
       boot.lanzaboote = {
         enable = true;
         pkiBundle = "/var/lib/sbctl";
 
         # systemd-pcrlock enforces this hard cap once measured boot is on.
-        configurationLimit = 8;
+        configurationLimit = 4;
 
         # PCRs 1-3 are flaky across firmware/hardware; 0 (firmware), 4
         # (boot loader/kernel image) and 7 (secure boot state) are the
