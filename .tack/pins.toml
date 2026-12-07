@@ -58,7 +58,7 @@ type = "fetch"
 [inputs]
 
 [inputs.nixpkgs]
-url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz"
+url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"
 
 [inputs.unstable]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
