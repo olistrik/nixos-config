@@ -143,6 +143,7 @@
             "view"
             "control"
           ];
+          roles.mcp_editor = [ "edit" ];
           network = [
             {
               from = "192.168.10.0/24";
