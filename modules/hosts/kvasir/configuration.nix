@@ -12,6 +12,8 @@
                                 collections.personal
                                 collections.workstation
 
+                                services.printing
+
                                 programs.nix-ld
 
                                 programs.niri
@@ -23,6 +25,14 @@
                                 system.plymouth
                                 system.impermanence
                         ];
+
+                        users.users.oli.extraGroups = [ "lpadmin" ];
+
+                        # HP USB printer driver.
+                        services.printing.drivers = [ pkgs.hplip ];
+
+                        # Driverless IPP over USB; the PostScript driver printed nothing.
+                        services.ipp-usb.enable = true;
 
                         age.identityPaths = [ "/persist/age/kvasir-identity" ];
                         environment.shellAliases.agenix = "agenix -i /persist/age/kvasir-identity";
