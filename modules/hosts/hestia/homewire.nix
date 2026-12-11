@@ -61,6 +61,12 @@
         owner = "homewire";
         mode = "0400";
       };
+      # A kernel API token with the role mcp_editor, made in the admin UI. It lets the MCP server
+      # change the graph.
+      age.secrets."homewire-mcp-edit-token" = {
+        owner = "homewire";
+        mode = "0400";
+      };
 
       # Two lines: CONTROL_PLANE_API_KEY=... and CONTROL_PLANE_TUNNEL_ID=... (the repo is public, so
       # the tunnel id stays in the secret). Root reads it as a systemd EnvironmentFile.
@@ -129,6 +135,7 @@
         mcp = {
           enable = true;
           kernelTokenFile = config.age.secrets."homewire-mcp-token".path;
+          kernelEditTokenFile = config.age.secrets."homewire-mcp-edit-token".path;
           issuer = "https://wire.olii.nl/mcp";
           resources = [ "https://wire.olii.nl/mcp" ];
         };

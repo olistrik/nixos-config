@@ -88,6 +88,13 @@ in
     armor = true;
   };
 
+  "secrets/homewire-mcp-edit-token.age" = {
+    publicKeys = [
+      hestia
+    ];
+    armor = true;
+  };
+
   "secrets/homewire-mcp-token.age" = {
     publicKeys = [
       hestia
