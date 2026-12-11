@@ -72,9 +72,9 @@
     "type": "git",
     "url": "ssh://git@github.com/olistrik/homewire.git",
     "ref": "refs/heads/main",
-    "rev": "7af244568aa4f3960daa930f8c34f7e14cbed482",
-    "narHash": "sha256-MYkPgR8+Dik2hoahmGljpLaQ8o5jb23MDswfUp8xSAA=",
-    "lastModified": 1797004168
+    "rev": "4e70f41bbfb4352fe77085d0137d4fecf15bd1f9",
+    "narHash": "sha256-9qcT6cKakEHLBFCcuUQWQ9+Sxi55PgwS81x1nT06M78=",
+    "lastModified": 1797005314
   },
   "impermanence": {
     "type": "git",
