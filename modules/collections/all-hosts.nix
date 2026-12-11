@@ -23,6 +23,14 @@
 
       nixpkgs.config.allowUnfree = true;
 
+      nix.package = pkgs.nixVersions.nix_2_36;
+
+      # Dynamic derivations need content-addressed derivations.
+      nix.settings.experimental-features = [
+        "ca-derivations"
+        "dynamic-derivations"
+      ];
+
       # Make <nixpkgs> (nix-shell, `use nix` in direnv) resolve to the exact nixpkgs this system
       # is built from, instead of a stale root channel. `tack update nixpkgs` + switch bumps both.
       nix.nixPath = [ "nixpkgs=${my.sources.nixpkgs}" ];
