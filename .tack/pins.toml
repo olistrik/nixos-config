@@ -89,7 +89,7 @@ url = "git+https://github.com/olistrik/tsidp?ref=unix-socket-pr"
 
 [inputs.homewire]
 url = "git+ssh://git@github.com/olistrik/homewire.git?ref=main"
-frozen = "0066bdfd816c9b8ec830817dc5ff8ad2ae1c0700"
+frozen = "7af244568aa4f3960daa930f8c34f7e14cbed482"
 
 [inputs.disko]
 url = "git+https://github.com/nix-community/disko"
