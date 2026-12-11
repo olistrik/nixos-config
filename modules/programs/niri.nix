@@ -51,6 +51,8 @@
         after = [ "graphical-session.target" ];
         unitConfig.ConditionEnvironment = "WAYLAND_DISPLAY";
         restartTriggers = [ config.environment.etc."xdg/mako/config".source ];
+        # mako runs on-notify commands via `sh`, which is not in the default unit PATH.
+        path = [ pkgs.bash ];
         serviceConfig = {
           Type = "dbus";
           BusName = "org.freedesktop.Notifications";
