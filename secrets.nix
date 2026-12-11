@@ -109,6 +109,13 @@ in
     armor = true;
   };
 
+  "secrets/kvasir-cache-key.age" = {
+    publicKeys = [
+      kvasir
+    ];
+    armor = true;
+  };
+
   "secrets/nix-serve-key.pem.age" = {
     publicKeys = [
       hestia
