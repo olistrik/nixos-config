@@ -4,6 +4,7 @@
       lib,
       config,
       my,
+      pkgs,
       ...
     }:
     {
@@ -11,6 +12,9 @@
         services.caddy-tailscale
         services.tunnel-client
       ];
+
+      # `nh os --target-host` diffs against the remote system with dix >= 3.0.0 on that host.
+      environment.systemPackages = [ pkgs.dix ];
 
       # Enable the OpenSSH daemon.
       services.openssh = {
