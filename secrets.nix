@@ -81,6 +81,13 @@ in
     armor = true;
   };
 
+  "secrets/homewire-homekit-token.age" = {
+    publicKeys = [
+      hestia
+    ];
+    armor = true;
+  };
+
   "secrets/homewire-mcp-token.age" = {
     publicKeys = [
       hestia

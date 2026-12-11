@@ -24,6 +24,13 @@
           group = "homewire";
           mode = "0750";
         }
+        # the HomeKit plugin's pairing keys. Never delete this; back it up.
+        {
+          directory = "/var/lib/homewire-homekit";
+          user = "homewire";
+          group = "homewire";
+          mode = "0750";
+        }
         # the MCP server's sign in store and registered clients.
         {
           directory = "/var/lib/homewire-mcp";
@@ -44,6 +51,9 @@
         owner = "homewire";
       };
       age.secrets."homewire-esphome-token" = {
+        owner = "homewire";
+      };
+      age.secrets."homewire-homekit-token" = {
         owner = "homewire";
       };
 
@@ -121,6 +131,11 @@
           kernelTokenFile = config.age.secrets."homewire-mcp-token".path;
           issuer = "https://wire.olii.nl/mcp";
           resources = [ "https://wire.olii.nl/mcp" ];
+        };
+
+        plugins.homekit = {
+          enable = true;
+          tokenFile = config.age.secrets."homewire-homekit-token".path;
         };
 
         access = {
