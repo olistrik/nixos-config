@@ -1,11 +1,16 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  # Overridable so update-hash.sh can probe the real hash without editing hash.txt.
+  hash ? pkgs.lib.fileContents ./hash.txt,
+  ...
+}:
 
 let
   base = pkgs.caddy.withPlugins {
     plugins = [
       "github.com/tailscale/caddy-tailscale@v0.0.0=github.com/olistrik/caddy-tailscale@v0.0.0-20261109143848-accb17d43fad"
     ];
-    hash = "sha256-+zeq0WyQ2ar81RwcdpHj0XziYRK6uT1/iFoq0w6grJU=";
+    inherit hash;
 
     doInstallCheck = false;
   };

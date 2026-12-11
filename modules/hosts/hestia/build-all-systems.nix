@@ -73,7 +73,7 @@
 
           while IFS= read -r changed; do
             case "$changed" in
-              .tack/pins.lock.json) ;;
+              .tack/pins.lock.json|packages/caddy-tailscale/hash.txt) ;;
               *)
                 echo "refusing non-tack path in bot commit $commit: $changed" >&2
                 return 1
@@ -252,6 +252,23 @@
                   .tack/pins.lock.json) ;;
                   *)
                     echo "tack modified an unexpected path: $changed" >&2
+                    exit 1
+                    ;;
+                esac
+              done < <(git -C "$REPOSITORY" status --short | sed 's/^...//')
+
+              # The caddy-tailscale fixed-output hash depends on the pinned
+              # nixpkgs, so recompute it for the updated pins. This may only
+              # touch packages/caddy-tailscale/hash.txt, which the
+              # allowlists below enforce.
+              bash "$REPOSITORY/packages/caddy-tailscale/update-hash.sh" \
+                || echo "caddy-tailscale hash update failed; building with the old hash" >&2
+
+              while IFS= read -r changed; do
+                case "$changed" in
+                  .tack/pins.lock.json|packages/caddy-tailscale/hash.txt) ;;
+                  *)
+                    echo "update-hash modified an unexpected path: $changed" >&2
                     exit 1
                     ;;
                 esac
@@ -439,11 +456,11 @@
                 echo "ok" >"$STATUS_FILE"
               fi
 
-              if git -C "$REPOSITORY" diff --quiet -- .tack; then
+              if git -C "$REPOSITORY" diff --quiet -- .tack packages/caddy-tailscale/hash.txt; then
                 printf '%s\n' "$TIP" >"$LAST_ACCEPTED"
                 echo "pins are already current; nothing to publish"
               else
-                DIFF_HASH="$(git -C "$REPOSITORY" diff --binary HEAD -- .tack | sha256sum | cut -d' ' -f1)"
+                DIFF_HASH="$(git -C "$REPOSITORY" diff --binary HEAD -- .tack packages/caddy-tailscale/hash.txt | sha256sum | cut -d' ' -f1)"
                 STATUS="ok"
                 if [[ ''${#FAILED_SYSTEMS[@]} -gt 0 ]]; then
                   STATUS="failed"
@@ -508,11 +525,11 @@
                   echo "refusing to resume with a dirty working tree" >&2
                   exit 1
                 fi
-                ACTUAL_DIFF_HASH="$(git_safe diff --binary "$BASE" HEAD -- .tack | sha256sum | cut -d' ' -f1)"
+                ACTUAL_DIFF_HASH="$(git_safe diff --binary "$BASE" HEAD -- .tack packages/caddy-tailscale/hash.txt | sha256sum | cut -d' ' -f1)"
                 CHANGED_PATHS="$(git_safe diff --name-only "$BASE" HEAD)"
                 RESUMING=1
               else
-                ACTUAL_DIFF_HASH="$(git_safe diff --binary HEAD -- .tack | sha256sum | cut -d' ' -f1)"
+                ACTUAL_DIFF_HASH="$(git_safe diff --binary HEAD -- .tack packages/caddy-tailscale/hash.txt | sha256sum | cut -d' ' -f1)"
                 CHANGED_PATHS="$(git_safe status --short | sed 's/^...//')"
               fi
 
@@ -523,7 +540,7 @@
 
               while IFS= read -r changed; do
                 case "$changed" in
-                  .tack/pins.lock.json) ;;
+                  .tack/pins.lock.json|packages/caddy-tailscale/hash.txt) ;;
                   *)
                     echo "refusing unexpected publication path: $changed" >&2
                     exit 1
@@ -535,7 +552,7 @@
                 echo "resuming publication of existing pin commit $(git_safe rev-parse HEAD)"
               else
                 git_safe checkout -B tack-update "$BASE"
-                git_safe add -- .tack/pins.lock.json
+                git_safe add -- .tack/pins.lock.json packages/caddy-tailscale/hash.txt
                 git \
                   -c safe.directory="$REPOSITORY" \
                   -C "$REPOSITORY" \
