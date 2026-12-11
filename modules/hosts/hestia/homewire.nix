@@ -2,6 +2,7 @@
   nixos.hosts.hestia =
     {
       my,
+      lib,
       config,
       ...
     }:
@@ -23,6 +24,13 @@
           group = "homewire";
           mode = "0750";
         }
+        # the MCP server's sign in store and registered clients.
+        {
+          directory = "/var/lib/homewire-mcp";
+          user = "homewire";
+          group = "homewire";
+          mode = "0700";
+        }
         # the old TypeScript homewire's graph, kept for the way back.
         "/var/lib/homewire"
       ];
@@ -39,12 +47,39 @@
         owner = "homewire";
       };
 
-      services.caddy.virtualHosts."wire.olii.nl".handler = ''
-        reverse_proxy http://127.0.0.1:8480 {
-          header_up Tailscale-User-Login {http.auth.user.id}
-          header_up Tailscale-App-Capabilities {tailscale.grants}
-        }
-      '';
+      age.secrets."homewire-mcp-token" = {
+        owner = "homewire";
+        mode = "0400";
+      };
+
+      # Two lines: CONTROL_PLANE_API_KEY=... and CONTROL_PLANE_TUNNEL_ID=... (the repo is public, so
+      # the tunnel id stays in the secret). Root reads it as a systemd EnvironmentFile.
+      age.secrets."tunnel-client.env" = { };
+
+      services.tunnel-client = {
+        enable = true;
+        apiKeyFile = config.age.secrets."tunnel-client.env".path;
+        servers.main = "https://wire.olii.nl/mcp";
+        oauthForwardOrigins = [ "https://wire.olii.nl" ];
+      };
+
+      services.caddy.virtualHosts."wire.olii.nl" = {
+        handler = ''
+          reverse_proxy http://127.0.0.1:8480 {
+            header_up Tailscale-User-Login {http.auth.user.id}
+            header_up Tailscale-App-Capabilities {tailscale.grants}
+          }
+        '';
+        # The MCP server signs its clients in itself, so these paths skip tailscale_auth and the
+        # kernel's access.proxy. `handle` blocks run in order, so this goes before the generated
+        # ones. wire.olii.nl is still reachable on the tailnet only.
+        extraConfig = lib.mkBefore ''
+          @mcp path /mcp* /.well-known/oauth-protected-resource* /.well-known/oauth-authorization-server*
+          handle @mcp {
+            reverse_proxy http://127.0.0.1:8481
+          }
+        '';
+      };
 
       # The ESPHome plugin discovers the air conditioners over mDNS.
       services.avahi = {
@@ -79,6 +114,13 @@
         plugins.esphome = {
           enable = true;
           tokenFile = config.age.secrets."homewire-esphome-token".path;
+        };
+
+        mcp = {
+          enable = true;
+          kernelTokenFile = config.age.secrets."homewire-mcp-token".path;
+          issuer = "https://wire.olii.nl/mcp";
+          resources = [ "https://wire.olii.nl/mcp" ];
         };
 
         access = {

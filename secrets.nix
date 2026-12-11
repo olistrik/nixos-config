@@ -81,6 +81,20 @@ in
     armor = true;
   };
 
+  "secrets/homewire-mcp-token.age" = {
+    publicKeys = [
+      hestia
+    ];
+    armor = true;
+  };
+
+  "secrets/tunnel-client.env.age" = {
+    publicKeys = [
+      hestia
+    ];
+    armor = true;
+  };
+
   "secrets/caffiend-telegram-token.age" = {
     publicKeys = [
       hestia

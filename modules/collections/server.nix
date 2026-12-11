@@ -9,6 +9,7 @@
     {
       imports = with my.modules.nixos; [
         services.caddy-tailscale
+        services.tunnel-client
       ];
 
       # Enable the OpenSSH daemon.
