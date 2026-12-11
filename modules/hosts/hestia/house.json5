@@ -7,8 +7,6 @@
 //   - the bathroom switch (an EnOcean PTM 215Z) has no profile in the sidecar yet. Its four
 //     buttons must be mapped onto "b1.button.press" .. "b4.button.release" (endpoints b1..b4
 //     of its profile) for the tap logic below to see them.
-//   - the ESPHome plugin has not been run against the real air conditioners yet; they are in
-//     the document but nothing is wired to them.
 {
   version: 1,
 
@@ -29,9 +27,9 @@
         "0x980c33fffec6e6d7": { transition: 0.2 },
       },
     } },
-    // The two Midea air conditioners, found by address (their old fixed IPs). Nothing is wired to
-    // them; they are here to be seen and set from the UI.
-    esphome: { config: { discover: true, devices: [{ host: "192.168.30.17" }, { host: "192.168.30.18" }] } },
+    // The two Midea air conditioners are found over mDNS (avahi is on). They live in the live
+    // layer, nothing here is wired to them; they are there to be seen and set from the UI.
+    esphome: { config: { discover: true } },
   },
 
   profiles: {
@@ -143,9 +141,6 @@
     "bath-01": { kind: "device", source: "zigbee:0xa4c138218145626f", profile: "zigbee/eglo_12242", description: "Bath 01" },
     "bathroom-switch": { kind: "device", source: "zigbee:0x00000000017188c1", profile: "zigbee/enocean_ptm215z", description: "Bathroom Switch" },
     "livingroom-driver": { kind: "device", source: "zigbee:0x6ce4a4fffebd12a5", profile: "zigbee/ikea_icpshc24_30eu_il_1_icpshc24_10eu_il_2", description: "Livingroom LED driver" },
-
-    "livingroom-airco": { kind: "device", source: "esphome:bc:ff:4d:8d:d5:a6", profile: "esphome/air_conditioner_8dd5a6", description: "Livingroom Airco" },
-    "bedroom-airco": { kind: "device", source: "esphome:bc:ff:4d:8d:d6:5b", profile: "esphome/air_conditioner_8dd65b", description: "Bedroom Airco" },
 
     // ---- sofa, dining table and the living room remotes: buses the lamps are bound to ----
     "junction-6554": { kind: "functional", type: "functional/junction" },
