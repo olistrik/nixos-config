@@ -10,8 +10,7 @@
       services.rustical = {
         enable = true;
         settings.http = {
-          host = "127.0.0.1";
-          port = 4000;
+          bind = "127.0.0.1:4000";
         };
       };
 
@@ -21,7 +20,7 @@
 
       # RustiCal serves /.well-known/{caldav,carddav} itself.
       services.caddy.virtualHosts."cal.olii.nl".handler = ''
-        reverse_proxy http://${cfg.host}:${toString cfg.port}
+        reverse_proxy http://${cfg.bind}
       '';
     };
 }
