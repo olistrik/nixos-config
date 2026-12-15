@@ -162,7 +162,7 @@
           timerConfig = {
             OnCalendar = "Mon *-*-* 08:00:00";
             AccuracySec = "5min";
-            Persistent = true;
+            Persistent = false;
           };
         };
 
