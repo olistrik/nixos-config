@@ -87,10 +87,10 @@
   "lanzaboote": {
     "type": "git",
     "url": "https://github.com/nix-community/lanzaboote",
-    "ref": "HEAD",
-    "rev": "7c9a54a7f87b4539ddbd8bda09a8a5f5f9361aa9",
-    "narHash": "sha256-hqijVSEETttmo8Okql9/LG0Ua34hdciKW1a5zzlj8mU=",
-    "lastModified": 1782141370,
+    "ref": "refs/tags/v1.2.0",
+    "rev": "c1c5edd31802d181c8aa2c71588995d93425d650",
+    "narHash": "sha256-sr4Kfp6yaXUeyKL6n0Y8/ElcR3momIRC20HFc+LF22s=",
+    "lastModified": 1790423250,
     "tag": "v1.2.0",
     "version": "1.2.0"
   },
