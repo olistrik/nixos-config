@@ -132,9 +132,9 @@
     "type": "git",
     "url": "https://github.com/olistrik/tsidp",
     "ref": "refs/heads/unix-socket-pr",
-    "rev": "53769d41f4916beb39043706f08c2fe858051aaa",
-    "narHash": "sha256-EXFHS1f/zoKGS03XMI/OBi+lJPNF/DhOiwlIeYVYGoI=",
-    "lastModified": 1781773887
+    "rev": "20d3f99b617264c23cdbf11b007dbc8c843e95bd",
+    "narHash": "sha256-OJ4wTgQZ+35WsbrgCFIaMOTJMhig48RgZ+x6fHgMBdY=",
+    "lastModified": 1797337295
   },
   "unstable": {
     "type": "tarball",
