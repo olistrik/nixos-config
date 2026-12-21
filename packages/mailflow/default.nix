@@ -7,13 +7,13 @@
 }:
 
 let
-  version = "4.3.0";
+  version = "4.7.0";
 
   src = fetchFromGitHub {
     owner = "maathimself";
     repo = "mailflow";
-    rev = "1b5dbfdbc32f318ee90d6ec9ed3e0a7556487cbc";
-    hash = "sha256-1PboNZkHn6SRuyYy0huGmtZ4Cf/MLbGDwCszb8t31Hw=";
+    rev = "01d5bf62a9e75ddb09331b6e01f3e36b6f7d394e";
+    hash = "sha256-JJBgwOYh8MVJgTJVT0tCncsT/hCjz6PSz/h22lXKuAk=";
   };
 
   frontend = buildNpmPackage {
@@ -21,7 +21,7 @@ let
     inherit version src;
     sourceRoot = "${src.name}/frontend";
     nodejs = nodejs_22;
-    npmDepsHash = "sha256-J1Dv+WjgDesJJ8z/957QoBTRUV5aKmf4M4LijfRpd4c=";
+    npmDepsHash = "sha256-LCCyHGVsyTAO4kQU38rbx9ukiBRfABnOtxpMZNYOhBo=";
 
     # electron is only used for desktop packaging, never by the vite build.
     env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
@@ -38,7 +38,7 @@ let
     inherit version src;
     sourceRoot = "${src.name}/backend";
     nodejs = nodejs_22;
-    npmDepsHash = "sha256-amd5hK5YKJvoApkwXS2P1Iknm4nBtuRsxlSQzev8VFg=";
+    npmDepsHash = "sha256-WalVu0lF/t6aO58sEcvIwzpSJVCjdqpeQZTniJ+nQLU=";
 
     dontNpmBuild = true;
     npmFlags = [ "--omit=dev" ];
