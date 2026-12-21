@@ -20,6 +20,10 @@
 
       environment.persistence."/persist".directories = [
         "/var/lib/sbctl"
+        # Lanzaboote reinstalls every stub when a generation has no pcrlock
+        # file here. Without persistence the stubs are rewritten after each
+        # boot, so the pcrlock digest no longer matches the booted stub.
+        "/var/lib/pcrlock.d"
       ];
 
       boot.loader.systemd-boot.enable = lib.mkForce false;
