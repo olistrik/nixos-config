@@ -106,3 +106,6 @@ tag = "v{version}"
 [inputs.nix-fast-build]
 url = "git+https://github.com/Mic92/nix-fast-build"
 tag = "{version}"
+
+[inputs.brewloft]
+url = "git+ssh://git@github.com/olistrik/brewloft.git?ref=main"
