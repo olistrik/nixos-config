@@ -60,48 +60,6 @@ in
     armor = true;
   };
 
-  "secrets/homewire.env.age" = {
-    publicKeys = [
-      hestia
-    ];
-    armor = true;
-  };
-
-  "secrets/homewire-zigbee-token.age" = {
-    publicKeys = [
-      hestia
-    ];
-    armor = true;
-  };
-
-  "secrets/homewire-esphome-token.age" = {
-    publicKeys = [
-      hestia
-    ];
-    armor = true;
-  };
-
-  "secrets/homewire-homekit-token.age" = {
-    publicKeys = [
-      hestia
-    ];
-    armor = true;
-  };
-
-  "secrets/homewire-mcp-edit-token.age" = {
-    publicKeys = [
-      hestia
-    ];
-    armor = true;
-  };
-
-  "secrets/homewire-mcp-token.age" = {
-    publicKeys = [
-      hestia
-    ];
-    armor = true;
-  };
-
   "secrets/tunnel-client.env.age" = {
     publicKeys = [
       hestia

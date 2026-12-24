@@ -4,6 +4,7 @@
       my,
       lib,
       config,
+      pkgs,
       ...
     }:
     {
@@ -34,39 +35,11 @@
         # the MCP server's sign in store and registered clients.
         {
           directory = "/var/lib/homewire-mcp";
-          user = "homewire";
-          group = "homewire";
+          user = "homewire-mcp";
+          group = "homewire-mcp";
           mode = "0700";
         }
-        # the old TypeScript homewire's graph, kept for the way back.
-        "/var/lib/homewire"
       ];
-
-      # Unused since the cutover; kept for the way back.
-      age.secrets."homewire.env" = {
-        owner = "homewire";
-      };
-
-      age.secrets."homewire-zigbee-token" = {
-        owner = "homewire";
-      };
-      age.secrets."homewire-esphome-token" = {
-        owner = "homewire";
-      };
-      age.secrets."homewire-homekit-token" = {
-        owner = "homewire";
-      };
-
-      age.secrets."homewire-mcp-token" = {
-        owner = "homewire";
-        mode = "0400";
-      };
-      # A kernel API token with the role mcp_editor, made in the admin UI. It lets the MCP server
-      # change the graph.
-      age.secrets."homewire-mcp-edit-token" = {
-        owner = "homewire";
-        mode = "0400";
-      };
 
       # Two lines: CONTROL_PLANE_API_KEY=... and CONTROL_PLANE_TUNNEL_ID=... (the repo is public, so
       # the tunnel id stays in the secret). Root reads it as a systemd EnvironmentFile.
@@ -79,9 +52,23 @@
         oauthForwardOrigins = [ "https://wire.olii.nl" ];
       };
 
+      # tunnel-client looks at the MCP server once, at start, and serves nothing if that fails. So
+      # wait until the server answers through caddy; if it does not, fail and let systemd try again.
+      systemd.services.tunnel-client = {
+        after = [
+          "caddy.service"
+          "homewire-mcp.service"
+        ];
+        serviceConfig.ExecStartPre = lib.concatStringsSep " " [
+          "${lib.getExe pkgs.curl} --fail --silent --show-error --output /dev/null"
+          "--max-time 5 --retry 60 --retry-delay 1 --retry-max-time 60 --retry-all-errors"
+          "https://wire.olii.nl/.well-known/oauth-protected-resource/mcp"
+        ];
+      };
+
       services.caddy.virtualHosts."wire.olii.nl" = {
         handler = ''
-          reverse_proxy http://127.0.0.1:8480 {
+          reverse_proxy unix/${config.services.homewire.proxySocket.path} {
             header_up Tailscale-User-Login {http.auth.user.id}
             header_up Tailscale-App-Capabilities {tailscale.grants}
           }
@@ -92,7 +79,7 @@
         extraConfig = lib.mkBefore ''
           @mcp path /mcp* /.well-known/oauth-protected-resource* /.well-known/oauth-authorization-server*
           handle @mcp {
-            reverse_proxy http://127.0.0.1:8481
+            reverse_proxy unix/${config.services.homewire.proxySocket.mcpPath}
           }
         '';
       };
@@ -109,8 +96,11 @@
         dataDir = "/var/lib/homewired";
         documentFile = ./house.json5;
 
+        # Caddy reaches the kernel and the MCP server over unix sockets.
+        proxySocket.enable = true;
+
         devRelay = {
-          enable = true;
+          enable = false;
           # kvasir on the tailnet: where `scripts/dev-house --attach` runs the kernel under development.
           preferred = "ws://100.78.97.101:8480/plugin";
         };
@@ -119,7 +109,6 @@
 
         plugins.zigbee = {
           enable = true;
-          tokenFile = config.age.secrets."homewire-zigbee-token".path;
           serialPort = "/dev/serial/by-id/usb-Nabu_Casa_SkyConnect_v1.0_766219157fb7ed119a4a995938a92db5-if00-port0";
           adapter = "ember";
           # The live network's channel (coordinator_backup.json); the module default is 25.
@@ -127,30 +116,22 @@
           dataDir = "/var/lib/homewire-zigbee";
         };
 
-        plugins.esphome = {
-          enable = true;
-          tokenFile = config.age.secrets."homewire-esphome-token".path;
-        };
+        plugins.esphome.enable = true;
 
         mcp = {
           enable = true;
-          kernelTokenFile = config.age.secrets."homewire-mcp-token".path;
-          kernelEditTokenFile = config.age.secrets."homewire-mcp-edit-token".path;
+          allowEdit = true;
           issuer = "https://wire.olii.nl/mcp";
           resources = [ "https://wire.olii.nl/mcp" ];
         };
 
-        plugins.homekit = {
-          enable = true;
-          tokenFile = config.age.secrets."homewire-homekit-token".path;
-        };
+        plugins.homekit.enable = true;
 
         access = {
           roles.household = [
             "view"
             "control"
           ];
-          roles.mcp_editor = [ "edit" ];
           network = [
             {
               from = "192.168.10.0/24";
@@ -158,10 +139,6 @@
             }
           ];
           proxy = {
-            from = [
-              "127.0.0.1"
-              "::1"
-            ];
             user_header = "tailscale-user-login";
             groups_header = {
               name = "tailscale-app-capabilities";
