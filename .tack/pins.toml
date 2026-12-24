@@ -102,7 +102,6 @@ tag = "v{version}"
 [inputs.lanzaboote]
 url = "git+https://github.com/nix-community/lanzaboote"
 tag = "v{version}"
-frozen = "c1c5edd31802d181c8aa2c71588995d93425d650"
 
 [inputs.nix-fast-build]
 url = "git+https://github.com/Mic92/nix-fast-build"
